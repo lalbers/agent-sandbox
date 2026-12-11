@@ -347,7 +347,8 @@ home, this repository, the config and the data directory are refused.
 `versions.env` holds the pins. Before a bump, check REA's changelog for a
 new Node.js or Ghidra requirement, edit the file, then `sbx build` and
 `sbx restart`. Node.js is not a Fedora package in this image, so a Node
-security release means a pin bump.
+security release means a pin bump. `sbx build` reuses cached layers, so run
+`sbx build --no-cache` to pick up Fedora's security updates between bumps.
 
 `SBX_IMAGE`, `SBX_MOUNT_ROOTS`, `SBX_CONFIG_DIR` and `SBX_DATA_DIR` change
 what runs, what may be shared or where results land. `sbx up`, `sbx check`
