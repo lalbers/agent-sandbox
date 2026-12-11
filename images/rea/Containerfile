@@ -17,7 +17,6 @@ ARG JDK_URL
 ARG JDK_SHA256
 ARG MITMPROXY_VERSION
 ARG MITMPROXY_WHEEL_SHA256
-ARG MITMPROXY_BROTLI_VERSION
 
 USER root
 
@@ -45,9 +44,7 @@ RUN set -o pipefail \
     && rm /tmp/ghidra.zip
 
 # mitmproxy in its own venv: the wheel is checked against the pinned hash,
-# dependencies come as prebuilt wheels only (no build scripts). Brotli is
-# then raised past mitmproxy's version cap for a security fix (versions.env
-# says why), so `pip check` reports a conflict.
+# dependencies come as prebuilt wheels only (no build scripts).
 RUN set -o pipefail \
     && python3 -m venv /opt/mitmproxy \
     && /opt/mitmproxy/bin/pip download --quiet --no-deps --only-binary :all: -d /tmp/mitm \
@@ -55,8 +52,6 @@ RUN set -o pipefail \
     && echo "$MITMPROXY_WHEEL_SHA256  /tmp/mitm/mitmproxy-${MITMPROXY_VERSION}-py3-none-any.whl" | sha256sum -c - \
     && /opt/mitmproxy/bin/pip install --quiet --no-cache-dir --only-binary :all: \
         "/tmp/mitm/mitmproxy-${MITMPROXY_VERSION}-py3-none-any.whl" \
-    && /opt/mitmproxy/bin/pip install --quiet --no-cache-dir --no-deps --only-binary :all: \
-        "Brotli==${MITMPROXY_BROTLI_VERSION}" \
     && rm -rf /tmp/mitm \
     && /opt/mitmproxy/bin/mitmdump --version
 
