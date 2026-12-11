@@ -7,6 +7,12 @@ The `rea` MCP server is your reverse-engineering toolkit; the CLI is `rea`
 Ghidra 12.2 is at `$GHIDRA_INSTALL_DIR` (`/opt/ghidra`), and JDK 25 is at
 `$JAVA_HOME` (`/opt/jdk`). Hopper and IDA are not installed.
 
+Through MCP, give file paths as absolute paths, such as `/lab/in/...`.
+Without `detail`, results over about 32 KiB may come back as a summary; where
+the tool offers it, `detail: "complete"` returns everything. The full
+Evidence behind a summary lasts only as long as this MCP server, so page it,
+or save it to `/lab/out` with `export_evidence_bundle`, in the same ask.
+
 Browser observation only makes sense with `SBX_NET=open`. Start Chromium
 yourself, bound to loopback, with its own throw-away profile:
 
@@ -32,11 +38,9 @@ start URLs only; serve local files from a loopback HTTP server.
 Frida (`rea instrument-with-frida`, `rea list-frida-*`) and process capture
 (`rea capture-process`) run the target inside the sandbox (the container, or
 the microVM in vm mode) without extra privileges. Use them only when the
-operator asked for runtime analysis. Through MCP, these tools (and
-`inspect_pcap_capture`, `start_rizin_debug_session`, `start_gdb_session`)
-take absolute paths only, such as `/lab/in/...`.
+operator asked for runtime analysis. gdb, Rizin and tshark are not installed.
 
-REA uses mitmdump 12.2.3 (`$REA_MITMDUMP_COMMAND`) to decode `.mitm` captures.
+REA uses mitmdump 12.3.1 (`$REA_MITMDUMP_COMMAND`) to decode `.mitm` captures.
 The sandbox has no direct network. For a live capture, run mitmdump yourself
 as an upstream proxy writing a `.mitm` capture (`-w`); upstream mode keeps
 the egress proxy, and with it the network policy, in the path:
